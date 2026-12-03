@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/dynamicbar.css">
+    <link rel="stylesheet" href="css/notify.css">
+    <link rel="stylesheet" href="css/editor.css">
+</head>
+<body>
+    <div id="critical-vignette"></div>
+
+    <!-- player id + voice -->
+    <div id="id-tag" class="draggable anchor-tl">
+        <div class="id-tag-inner hud-chip">
+            <span data-trans="id">ID:</span>
+            <span id="player-id">0</span>
+            <span class="voice-icon" id="voice-icon"><span data-icon="mic"></span><span class="b-dot"></span></span>
+        </div>
+    </div>
+
+    <!-- status bar, speedometer and fuel get added in vehicles -->
+    <div id="dynamicbar-wrap" class="draggable anchor-bc">
+        <div id="dynamicbar" class="dbar" data-period="day" data-weather="clear">
+            <div class="dbar-main hud-chip">
+                <span class="dbar-context" id="dbar-context"><span class="dbar-context-icon" id="context-icon"></span></span>
+                <span class="dbar-sep"></span>
+                <div class="dbar-stats" id="dbar-stats"></div>
+            </div>
+            <div class="dbar-vehicle" id="dbar-vehicle">
+                <div class="dspeed" id="dspeed">
+                    <svg class="dspeed-dial" viewBox="0 0 100 100" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="dspeed-grad" x1="0" y1="1" x2="1" y2="0">
+                                <stop offset="0" class="dspeed-grad-a"/>
+                                <stop offset="1" class="dspeed-grad-b"/>
+                            </linearGradient>
+                        </defs>
+                        <circle class="dspeed-under" cx="50" cy="50" r="49.5"/>
+                        <circle class="dspeed-track" id="dspeed-arc-bg" cx="50" cy="50" r="42" transform="rotate(135 50 50)"/>
+                        <circle class="dspeed-fill" id="dspeed-arc-fg" cx="50" cy="50" r="42" transform="rotate(135 50 50)"/>
+                        <g id="dspeed-ticks"></g>
+                        <line class="dspeed-tip" id="dspeed-tip" x1="86" y1="50" x2="95" y2="50"/>
+                    </svg>
+                    <div class="dspeed-text">
+                        <span id="speed-value">0</span>
+                        <span class="dspeed-unit" id="speed-unit">km/h</span>
+                    </div>
+                    <div class="dgear" id="dgear">N</div>
+                </div>
+                <div class="dbar-vstats hud-chip" id="dbar-vstats"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- cash / bank -->
+    <div id="money-container" class="draggable anchor-tr">
+        <div class="badge hud-chip"><span class="badge-icon" data-icon="wallet"></span><span id="cash-amount">$0</span></div>
+    </div>
+    <div id="bank-container" class="draggable anchor-tr">
+        <div class="badge hud-chip"><span class="badge-icon" data-icon="card"></span><span id="bank-amount">$0</span></div>
+    </div>
+
+    <div id="notify-stack"></div>
+
+    <!-- editor (/hud) -->
+    <div class="editor-layer">
+        <div id="config-menu" class="b-panel b-enter" role="dialog" aria-labelledby="config-title">
+            <div class="b-head"><h2 id="config-title" data-trans="hud_settings">HUD settings</h2></div>
+
+            <div class="editor-tabs">
+                <div class="tab-wrapper" role="tablist">
+                    <button class="tab-btn active" data-tab="general" data-trans="general">General</button>
+                    <button class="tab-btn" data-tab="position" data-trans="position">Position</button>
+                    <button class="tab-btn" data-tab="colors" data-trans="colors">Colors</button>
+                </div>
+            </div>
+
+            <div class="b-body">
+                <div id="general" class="tab-content active">
+                    <div class="set-list">
+                        <div class="b-row option-row" id="row-toggle-cash">
+                            <div class="opt-info"><span class="opt-icon" data-icon="wallet"></span><span data-trans="cash_display">Cash Display</span></div>
+                            <label class="switch"><input type="checkbox" id="toggle-cash"><span class="slider"></span></label>
+                        </div>
+                        <div class="b-row option-row" id="row-toggle-bank">
+                            <div class="opt-info"><span class="opt-icon" data-icon="card"></span><span data-trans="bank_display">Bank Display</span></div>
+                            <label class="switch"><input type="checkbox" id="toggle-bank"><span class="slider"></span></label>
+                        </div>
+                        <div class="b-row option-row" id="row-toggle-fuel">
+                            <div class="opt-info"><span class="opt-icon" data-icon="fuel"></span><span data-trans="fuel_display">Fuel Display</span></div>
+                            <label class="switch"><input type="checkbox" id="toggle-fuel"><span class="slider"></span></label>
+                        </div>
+                        <div class="b-row option-row" id="row-toggle-speedo">
+                            <div class="opt-info"><span class="opt-icon" data-icon="gauge"></span><span data-trans="speedo_display">Speedo Display</span></div>
+                            <label class="switch"><input type="checkbox" id="toggle-speedo"><span class="slider"></span></label>
+                        </div>
+                        <div class="b-row option-row" id="row-toggle-stamina">
+                            <div class="opt-info"><span class="opt-icon" data-icon="running"></span><span data-trans="stamina_display">Stamina Display</span></div>
+                            <label class="switch"><input type="checkbox" id="toggle-stamina"><span class="slider"></span></label>
+                        </div>
+                        <div class="b-row option-row" id="row-toggle-oxygen">
+                            <div class="opt-info"><span class="opt-icon" data-icon="lungs"></span><span data-trans="oxygen_display">Oxygen Display</span></div>
+                            <label class="switch"><input type="checkbox" id="toggle-oxygen"><span class="slider"></span></label>
+                        </div>
+                        <div class="b-row option-row" id="row-toggle-notifications">
+                            <div class="opt-info"><span class="opt-icon" data-icon="bell"></span><span data-trans="notifications_display">Notifications</span></div>
+                            <label class="switch"><input type="checkbox" id="toggle-notifications"><span class="slider"></span></label>
+                        </div>
+                    </div>
+
+                    <div class="set-card range-container">
+                        <div class="range-header">
+                            <h3 data-trans="hud_scale">HUD Scale</h3>
+                        </div>
+                        <div class="range-item">
+                            <div class="b-slider"><div class="b-slider-fill"></div><input type="range" id="hud-scale" min="0.5" max="1.5" step="0.05"></div>
+                            <div class="num-field num-field--wide num-field--unit"><input class="b-input" type="number" id="hud-scale-val" min="50" max="150" step="5"><span class="unit">%</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="position" class="tab-content">
+                    <div class="set-card pos-block">
+                        <h3 data-trans="id_hud">ID &amp; Voice</h3>
+                        <div class="range-grid">
+                            <div class="range-item"><span class="range-axis">X</span><div class="b-slider"><div class="b-slider-fill"></div><input type="range" id="id-x" min="0" max="100" step="1"></div><div class="num-field"><input class="b-input" type="number" id="id-x-val" min="0" max="100" step="1"></div></div>
+                            <div class="range-item"><span class="range-axis">Y</span><div class="b-slider"><div class="b-slider-fill"></div><input type="range" id="id-y" min="0" max="100" step="1"></div><div class="num-field"><input class="b-input" type="number" id="id-y-val" min="0" max="100" step="1"></div></div>
+                        </div>
+                    </div>
+                    <div class="set-card pos-block">
+                        <h3 data-trans="dynamicbar_hud">Dynamic Bar</h3>
+                        <div class="range-grid">
+                            <div class="range-item"><span class="range-axis">X</span><div class="b-slider"><div class="b-slider-fill"></div><input type="range" id="bar-x" min="0" max="100" step="1"></div><div class="num-field"><input class="b-input" type="number" id="bar-x-val" min="0" max="100" step="1"></div></div>
+                            <div class="range-item"><span class="range-axis">Y</span><div class="b-slider"><div class="b-slider-fill"></div><input type="range" id="bar-y" min="0" max="100" step="1"></div><div class="num-field"><input class="b-input" type="number" id="bar-y-val" min="0" max="100" step="1"></div></div>
+                        </div>
+                    </div>
+                    <div class="set-card pos-block" id="block-pos-money">
+                        <h3 data-trans="cash">Cash</h3>
+                        <div class="range-grid">
+                            <div class="range-item"><span class="range-axis">X</span><div class="b-slider"><div class="b-slider-fill"></div><input type="range" id="money-x" min="0" max="100" step="1"></div><div class="num-field"><input class="b-input" type="number" id="money-x-val" min="0" max="100" step="1"></div></div>
+                            <div class="range-item"><span class="range-axis">Y</span><div class="b-slider"><div class="b-slider-fill"></div><input type="range" id="money-y" min="0" max="100" step="1"></div><div class="num-field"><input class="b-input" type="number" id="money-y-val" min="0" max="100" step="1"></div></div>
+                        </div>
+                    </div>
+                    <div class="set-card pos-block" id="block-pos-bank">
+                        <h3 data-trans="bank">Bank Account</h3>
+                        <div class="range-grid">
+                            <div class="range-item"><span class="range-axis">X</span><div class="b-slider"><div class="b-slider-fill"></div><input type="range" id="bank-x" min="0" max="100" step="1"></div><div class="num-field"><input class="b-input" type="number" id="bank-x-val" min="0" max="100" step="1"></div></div>
+                            <div class="range-item"><span class="range-axis">Y</span><div class="b-slider"><div class="b-slider-fill"></div><input type="range" id="bank-y" min="0" max="100" step="1"></div><div class="num-field"><input class="b-input" type="number" id="bank-y-val" min="0" max="100" step="1"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="colors" class="tab-content">
+                    <p class="b-hint" id="colors-hint" data-trans="colors_hint">Critical values are always shown in red.</p>
+                    <div class="set-list color-list">
+                        <div class="b-row color-item"><span data-trans="health">Health</span><span class="color-value"><span class="color-hex" id="hex-health"></span><input type="color" id="color-health"></span></div>
+                        <div class="b-row color-item"><span data-trans="armor">Armor</span><span class="color-value"><span class="color-hex" id="hex-armor"></span><input type="color" id="color-armor"></span></div>
+                        <div class="b-row color-item"><span data-trans="hunger">Hunger</span><span class="color-value"><span class="color-hex" id="hex-hunger"></span><input type="color" id="color-hunger"></span></div>
+                        <div class="b-row color-item"><span data-trans="thirst">Thirst</span><span class="color-value"><span class="color-hex" id="hex-thirst"></span><input type="color" id="color-thirst"></span></div>
+                        <div class="b-row color-item" id="row-color-stamina"><span data-trans="stamina">Stamina</span><span class="color-value"><span class="color-hex" id="hex-stamina"></span><input type="color" id="color-stamina"></span></div>
+                        <div class="b-row color-item" id="row-color-oxygen"><span data-trans="oxygen">Oxygen</span><span class="color-value"><span class="color-hex" id="hex-oxygen"></span><input type="color" id="color-oxygen"></span></div>
+                        <div class="b-row color-item" id="row-color-cash"><span data-trans="cash">Cash</span><span class="color-value"><span class="color-hex" id="hex-cash"></span><input type="color" id="color-cash"></span></div>
+                        <div class="b-row color-item" id="row-color-bank"><span data-trans="bank">Bank Account</span><span class="color-value"><span class="color-hex" id="hex-bank"></span><input type="color" id="color-bank"></span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="b-foot editor-foot">
+                <button class="b-btn b-btn--danger" id="reset-btn" data-trans="reset">Restore Default Settings</button>
+                <button class="b-btn b-btn--primary" id="close-btn" data-trans="save">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- reset confirmation -->
+    <div class="dialog-layer hidden" id="reset-dialog">
+        <div class="b-panel dialog b-enter" role="alertdialog" aria-labelledby="reset-title">
+            <div class="b-head"><h2 id="reset-title" data-trans="reset_title">Reset all HUD settings?</h2></div>
+            <div class="b-body"><p id="reset-text" data-trans="reset_text">Position, size, colors and visible displays go back to their defaults. Your own settings will be gone.</p></div>
+            <div class="b-foot">
+                <button class="b-btn b-btn--ghost" id="reset-cancel" data-trans="cancel">Cancel</button>
+                <button class="b-btn b-btn--danger-fill" id="reset-confirm" data-trans="reset_confirm">Reset</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>

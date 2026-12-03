@@ -1,0 +1,13 @@
+# Release-Pakete und lokale Dateien
+*.zip
+*.rar
+*.7z
+*.log
+.env
+.env.*
+node_modules/
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

@@ -1,0 +1,57 @@
+/* status bar */
+
+.dbar { display: flex; align-items: center; gap: 12px; }
+
+/* time of day / weather icon */
+.dbar-context { display: inline-flex; color: var(--berry-text-2); }
+.dbar-context-icon { display: inline-flex; }
+.dbar-sep { width: 1px; height: 16px; background: var(--berry-line-2); flex-shrink: 0; }
+.dbar.no-context .dbar-context,
+.dbar.no-context .dbar-main > .dbar-sep { display: none; }
+
+.dbar-main, .dbar-vstats { gap: 12px; }
+.dbar-stats { display: flex; align-items: center; gap: 16px; }
+
+.dstat { display: flex; align-items: center; gap: 8px; color: var(--stat-col);
+  transition: color var(--berry-fast) var(--berry-ease); }
+.dstat-icon { display: inline-flex; }
+.dstat-track { width: 40px; height: 4px; border-radius: 2px; background: var(--hud-track); overflow: hidden; }
+.dstat-fill { height: 100%; width: 100%; transform-origin: left; transform: scaleX(1); background: currentColor;
+  transition: transform 250ms var(--berry-ease); }
+
+/* red no matter which color the player picked */
+.dstat.is-critical { color: var(--berry-danger); }
+.dstat.dstat-hidden { display: none; }
+.dstat-conditional { animation: b-in var(--berry-enter) var(--berry-ease); }
+
+/* vehicle */
+.dbar-vehicle { display: none; align-items: center; gap: 12px; }
+.dbar.dbar-vehicle-mode .dbar-vehicle { display: flex; animation: b-in var(--berry-enter) var(--berry-ease); }
+
+/* in a vehicle the on-foot stats hide unless they're critical */
+.dbar.dbar-vehicle-mode .dstat-foot:not(.is-critical) { display: none; }
+
+/* speedometer */
+.dspeed { position: relative; width: 104px; height: 104px; flex-shrink: 0; }
+.dspeed-dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.dspeed-under { fill: var(--hud-under); stroke: var(--hud-edge); stroke-width: 1; }
+.dspeed-track { fill: none; stroke: var(--hud-track); stroke-width: 5; }
+.dspeed-fill { fill: none; stroke: url(#dspeed-grad); stroke-width: 5; stroke-linecap: butt;
+  transition: stroke-dasharray 120ms linear; }
+.dspeed-grad-a { stop-color: var(--hud-needle-deep); }
+.dspeed-grad-b { stop-color: var(--hud-needle); }
+.dspeed-tick { stroke: var(--berry-text-3); stroke-width: 1; stroke-linecap: round; }
+.dspeed-tick--major { stroke: var(--berry-text-2); stroke-width: 1.5; }
+.dspeed-tick.is-passed { stroke: var(--hud-needle-light); }
+.dspeed-tip { stroke: var(--berry-text); stroke-width: 2; stroke-linecap: round;
+  transform-origin: 50px 50px; transform: rotate(135deg); transition: transform 120ms linear; }
+
+.dspeed-text { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-58%);
+  display: flex; flex-direction: column; align-items: center; line-height: 1; }
+#speed-value { font-size: 28px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--berry-text); }
+.dspeed-unit { margin-top: 4px; font-size: 12px; color: var(--berry-text-2); }
+
+.dgear { position: absolute; left: 50%; bottom: 4px; transform: translateX(-50%);
+  min-width: 20px; height: 20px; padding: 0 4px; border: 1px solid var(--berry-line-2); border-radius: 4px;
+  font-size: 12px; font-weight: 600; line-height: 18px; text-align: center; font-variant-numeric: tabular-nums;
+  color: var(--berry-text); }
