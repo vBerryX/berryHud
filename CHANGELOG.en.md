@@ -1,5 +1,14 @@
 # Changelog – berryHud
 
+## 4.1.0 – Currency based on language
+
+No database changes. `config.lua` has a new option `Config.Currency`. If you don't add it, the currency follows the language.
+
+### New
+- Cash and bank show the currency that fits the language: `$3,000` for `'en'`, `3.000 €` for `'de'`.
+- `Config.Currency` sets the currency if your server uses a different one, e.g. `'USD'` to keep dollars on a German server, or `'GBP'`.
+- Amounts with cents always show two decimals (`$125,000.50`), whole amounts none.
+
 ## 4.0.0 – Free and open source
 
 Take over the new `config.lua`, some settings were renamed (see below). No database changes.

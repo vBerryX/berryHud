@@ -1,4 +1,4 @@
 {
-  "version": "4.0.0",
-  "notes": "berryHud v4.0.0 - kostenlos und Open Source, aufgeraeumter Code, neue Config-Namen."
+  "version": "4.1.0",
+  "notes": "berryHud v4.1.0 - Waehrung passend zur Sprache (3.000 EUR bzw. $3,000), neue Einstellung Config.Currency."
 }

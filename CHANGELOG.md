@@ -1,5 +1,14 @@
 # Changelog – berryHud
 
+## 4.1.0 – Währung passend zur Sprache
+
+Keine Datenbank. Neu in der `config.lua` ist `Config.Currency`. Wer sie nicht einträgt, bekommt automatisch die Währung zur Sprache.
+
+### Neu
+- Bargeld und Bank zeigen die Währung passend zur Sprache: bei `'de'` zum Beispiel `3.000 €`, bei `'en'` `$3,000`.
+- `Config.Currency` legt die Währung fest, falls dein Server eine andere nutzt, zum Beispiel `'USD'` für Dollar auf einem deutschen Server oder `'GBP'`.
+- Cent-Beträge werden immer mit zwei Stellen angezeigt (`125.000,50 €`), ganze Beträge ohne.
+
 ## 4.0.0 – Kostenlos und Open Source
 
 Die `config.lua` muss neu übernommen werden, weil einige Einstellungen umbenannt wurden (siehe unten). Keine Datenbank.

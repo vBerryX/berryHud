@@ -7,7 +7,23 @@ import { initSettingsUI, applyConfig, openConfigMenu, closeConfigMenu } from './
 const el = {};
 let lastId = null;
 let critical = false;
-let moneyFormat = new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 });
+let formatMoney = currencyFormat('en', 'USD');
+
+// $3,000 / 3.000 €, cents only when there are any
+function currencyFormat(locale, currency) {
+    const lang = locale === 'de' ? 'de-DE' : 'en-US';
+    const make = (digits) => {
+        const options = { style: 'currency', minimumFractionDigits: digits, maximumFractionDigits: digits };
+        try {
+            return new Intl.NumberFormat(lang, { ...options, currency });
+        } catch (e) {
+            return new Intl.NumberFormat(lang, { ...options, currency: 'USD' });
+        }
+    };
+    const whole = make(0);
+    const cents = make(2);
+    return (value) => (Number.isInteger(value) ? whole : cents).format(value);
+}
 
 // on in config.lua and not switched off by the player
 const shown = (flag, pref) => HudState.serverConfig[flag] !== false && HudState.prefs.visibility[pref];
@@ -41,8 +57,8 @@ function renderStatus(s) {
 }
 
 function renderMoney(m) {
-    el.cash.textContent = '$' + moneyFormat.format(m.cash || 0);
-    el.bank.textContent = '$' + moneyFormat.format(m.bank || 0);
+    el.cash.textContent = formatMoney(Number(m.cash) || 0);
+    el.bank.textContent = formatMoney(Number(m.bank) || 0);
 }
 
 function renderSpeedo(v) {
@@ -72,7 +88,7 @@ function refreshAll() {
 const handlers = {
     setupConfig(data) {
         const cfg = HudState.serverConfig = data.config || {};
-        moneyFormat = new Intl.NumberFormat(cfg.Locale === 'de' ? 'de-DE' : 'en-US', { maximumFractionDigits: 2 });
+        formatMoney = currencyFormat(cfg.Locale, cfg.Currency || (cfg.Locale === 'de' ? 'EUR' : 'USD'));
 
         loadPrefs();
         applyPrefsToCss(HudState.prefs);

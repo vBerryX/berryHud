@@ -50,6 +50,7 @@ Everything is in `config.lua` and commented. The ones you'll most likely touch:
 | `Config.Enable...` | `true` | turn off cash, bank, speedo, fuel, stamina, oxygen, notifications or the weather icon |
 | `Config.CriticalHealth` | `25` | health % where the HUD turns red |
 | `Config.SpeedMultiplier` | `3.6` | `3.6` = km/h, `2.236936` = mph |
+| `Config.Currency` | `nil` | `nil` = by language ($ for en, € for de), or `'USD'`, `'EUR'`, `'GBP'`, ... |
 | `Config.Colors` | grey / white | default colors, players can change their own |
 | `Config.NativeHud` | | which GTA HUD parts get hidden, wanted level on/off |
 
@@ -94,7 +95,8 @@ MIT, see [LICENSE](LICENSE). Use it, change it, run it on your server.
 Ein schlichtes HUD für ESX-Server, kostenlos und Open Source.
 
 **Installation:** Ordner `berryHud` in `resources` legen, `ensure berryHud` nach ESX in die `server.cfg` schreiben,
-in der `config.lua` `Config.Locale = 'de'` setzen und den Server neu starten. Mit `/hud` passt jeder Spieler Position,
+in der `config.lua` `Config.Locale = 'de'` setzen und den Server neu starten. Geld wird dann in Euro angezeigt,
+mit `Config.Currency = 'USD'` bleibt es bei Dollar. Mit `/hud` passt jeder Spieler Position,
 Größe und Farben selbst an.
 
 **Benötigt:** ESX Legacy und `esx_status` (Hunger und Durst).

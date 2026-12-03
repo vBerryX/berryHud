@@ -18,6 +18,7 @@ Config.DefaultScale = 1.0
 Config.CriticalHealth = 25    -- % health where the bar turns red and the screen edge darkens
 Config.SpeedMultiplier = 3.6  -- 3.6 = km/h, 2.236936 = mph
 Config.NotifyDuration = 4000  -- ms, if the calling script doesn't pass one
+Config.Currency = nil         -- nil = by language ($ for en, € for de), or a code like 'USD', 'EUR', 'GBP'
 
 -- Default colors. Players can pick their own with /hud, critical values are always red.
 Config.Colors = {
